@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achievement Award | Ethan Muriüthi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;700;900&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose: #fb7185;
+      --rose-light: #fecdd3;
+      --rose-deep: #be123c;
+      --cream: #fff1f2;
+      --bg: #0f0206;
+      --text: #ffe4e6;
+      --muted: #864e57;
+      --surface: rgba(251,113,133,0.05);
+      --border: rgba(251,113,133,0.14);
+    }
+
+    body {
+      font-family: 'Fraunces', Georgia, serif;
+      background: radial-gradient(ellipse at 50% 0%, #1a0308 0%, #0f0206 60%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 25% 25%, rgba(251,113,133,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 15%, rgba(254,205,211,0.25) 0%, transparent 100%),
+        radial-gradient(2px 2px at 55% 75%, rgba(251,113,133,0.2) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 80%, rgba(254,205,211,0.3) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 60%, rgba(251,113,133,0.25) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 660px;
+      width: 100%;
+    }
+
+    /* Dual badge indicator */
+    .dual-badge {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: emerge 0.8s ease forwards;
+    }
+    .db-pill {
+      background: rgba(251,113,133,0.1);
+      border: 1px solid rgba(251,113,133,0.22);
+      border-radius: 100px;
+      padding: 0.35rem 0.9rem;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 3rem 2.5rem;
+      box-shadow:
+        0 0 90px rgba(190,18,60,0.06),
+        0 24px 56px rgba(0,0,0,0.65),
+        inset 0 1px 0 rgba(251,113,133,0.08);
+      text-align: center;
+      opacity: 0;
+      animation: emerge 0.8s ease 0.2s forwards;
+    }
+
+    .event-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1.3rem;
+    }
+
+    .name {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 6.5vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--rose-light);
+      margin-bottom: 0.4rem;
+    }
+    .name-accent {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .sub {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Two-lobby ribbon */
+    .lobby-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+    .lobby-chip {
+      background: rgba(251,113,133,0.07);
+      border: 1px solid rgba(251,113,133,0.15);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .lc-lobby {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .lc-place {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--rose-light);
+      line-height: 1;
+    }
+    .lc-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .sep {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(251,113,133,0.2), transparent);
+      margin: 1.6rem 0;
+    }
+
+    .body-text {
+      font-size: 0.97rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+    .body-text strong { color: var(--rose-light); font-style: italic; font-weight: 600; }
+
+    .meta-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+    .mc {
+      background: rgba(251,113,133,0.04);
+      border: 1px solid rgba(251,113,133,0.1);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+    .mc-key {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .mc-val { font-size: 0.87rem; color: var(--text); line-height: 1.5; }
+    .mc-val span { color: var(--rose-light); }
+
+    .verse {
+      font-style: italic;
+      font-size: 0.86rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+
+    .download-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+      color: #fff;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 1.1rem 2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(190,18,60,0.3);
+      transition: transform 0.18s, box-shadow 0.18s, filter 0.18s;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 36px rgba(251,113,133,0.4);
+      filter: brightness(1.06);
+    }
+
+    .footer {
+      margin-top: 1.6rem;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    @keyframes emerge {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 2rem 1.2rem; }
+      .lobby-row, .meta-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <div class="dual-badge">
+      <span class="db-pill">Lobby 2 — 2nd Place</span>
+      <span class="db-pill">Lobby 3 — 3rd Place</span>
+    </div>
+
+    <div class="card">
+      <p class="event-label">Crossroads Excellence Award &mdash; April 2026</p>
+
+      <h1 class="name">Ethan <span class="name-accent">Muriüthi</span></h1>
+      <p class="sub">Double Achiever &bull; Crossroads Bible Studies 2026</p>
+
+      <div class="lobby-row">
+        <div class="lobby-chip">
+          <span class="lc-lobby">Lobby 2</span>
+          <span class="lc-place">2nd</span>
+          <span class="lc-label">2nd Place</span>
+        </div>
+        <div class="lobby-chip">
+          <span class="lc-lobby">Lobby 3</span>
+          <span class="lc-place">3rd</span>
+          <span class="lc-label">3rd Place</span>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <p class="body-text">
+        This award recognises Ethan Muriüthi for achieving <strong>top-three placements across two separate lobbies</strong> 
+        in the April 2026 Crossroads Bible Trivia. Competing well in a single lobby is commendable — 
+        doing so across multiple arenas demonstrates a breadth of preparation and a resilience 
+        of spirit that sets Ethan apart among this year's cohort.
+      </p>
+
+      <div class="meta-cards">
+        <div class="mc">
+          <p class="mc-key">🏅 Rankings</p>
+          <p class="mc-val"><span>2nd Place</span> — Lobby 2<br/><span>3rd Place</span> — Lobby 3</p>
+        </div>
+        <div class="mc">
+          <p class="mc-key">📖 Program</p>
+          <p class="mc-val">Crossroads<br/>April 2026 Trivia</p>
+        </div>
+      </div>
+
+      <p class="verse">
+        "For I can do everything through Christ, who gives me strength."<br/>
+        — Philippians 4:13
+      </p>
+
+      <a href="Ethan_certificate.pdf" download="Ethan_Muriuthi_Certificate.pdf" class="download-btn">
+        ↓ &nbsp; Download Official Certificate (PDF)
+      </a>
+
+      <p class="footer">
+        Awarded by Alexander Wambugu &bull; Crossroads Coordinator &bull; April 2026
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>
